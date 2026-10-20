@@ -178,9 +178,9 @@
     <div class="cmds" id="cmds"></div>
     <div class="hint">or type: ls, cd projects, help</div>
     <div class="direct">
-      <a href="/cv.pdf">Download CV</a>
-      <a href="https://github.com/oelmokadem">GitHub</a>
-      <a href="https://www.linkedin.com/in/oelmokadem">LinkedIn</a>
+      <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+      <a href="https://github.com/oelmokadem" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/oelmokadem" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </aside>
 
@@ -220,7 +220,7 @@
   var cwd = "~", hist = [], hi = 0, busy = false, queue = [];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function link(href, text) { return '<a href="' + href + '">' + esc(text) + "</a>"; }
+  function link(href, text) { var nt = /^mailto:/.test(href) ? "" : ' target="_blank" rel="noopener noreferrer"'; return '<a href="' + href + '"' + nt + '>' + esc(text) + "</a>"; }
   function sp(cls, t) { return '<span class="' + cls + '">' + t + "</span>"; }
   function entry(o) {
     var nm = o.open ? '<button type="button" class="pl" data-open="' + o.open + '" title="Open preview in a new tab">' + esc(o.name) + "</button>" : sp("h", esc(o.name));
