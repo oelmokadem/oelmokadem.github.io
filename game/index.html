@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Worst Day Ever</title>
+    <link rel="icon" href="TemplateData/icon.png">
+    <style>
+      @font-face { font-family: "Pixelify Sans"; src: url("TemplateData/PixelifySans.ttf"); }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #17142B; color: #F5F3FF; font-family: "Pixelify Sans", sans-serif; }
+      #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #17142B; }
+      #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #17142B; }
+      #loading[hidden] { display: none; }
+      h1 { margin: 0 0 28px; font-size: clamp(40px, 9vw, 92px); line-height: .95; text-shadow: 4px 4px 0 #0E0C1C; }
+      h1 span { color: #FF8A3D; }
+      #bar { width: min(420px, 70vw); height: 18px; padding: 3px; border: 3px solid #3A3466; box-shadow: 4px 4px 0 #0E0C1C; }
+      #fill { width: 0; height: 100%; background: #FF8A3D; }
+      #note { margin-top: 18px; padding: 0 20px; color: #A9A4D6; font-size: 18px; }
+      #message { position: fixed; left: 0; right: 0; top: 0; padding: 10px; text-align: center; background: #FF5A3C; color: #17142B; }
+      #message[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">
+      <h1>WORST<br><span>DAY EVER</span></h1>
+      <div id="bar"><div id="fill"></div></div>
+      <div id="note">Loading...</div>
+    </div>
+    <div id="message" hidden></div>
+    <script>
+      const canvas = document.querySelector("#unity-canvas");
+      const loading = document.querySelector("#loading");
+      const fill = document.querySelector("#fill");
+      const note = document.querySelector("#note");
+      const message = document.querySelector("#message");
+
+      function showError(text) { message.textContent = text; message.hidden = false; }
+
+      const config = {
+        // "?smoketest" runs the game's own quick check (SmokeTest.cs); its lines go to the console.
+        arguments: location.search.includes("smoketest") ? ["-smoketest"] : [],
+        dataUrl: "Build/Web.data.unityweb",
+        frameworkUrl: "Build/Web.framework.js.unityweb",
+        codeUrl: "Build/Web.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Omar",
+        productName: "Worst Day Ever",
+        productVersion: "1.0",
+        autoSyncPersistentDataPath: true, // saved settings are stored in the browser straight away
+        // Very sharp screens (4K, Retina) would draw up to 4 times the pixels: stop at 1.5x.
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+        showBanner: (text, type) => { type === "error" ? showError(text) : console.warn(text); },
+      };
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent))
+        note.textContent = "This game needs a keyboard and a mouse: open it on a computer.";
+
+      // In fullscreen, browsers use Esc to leave it. Where the browser allows it (Chrome, Edge) Esc stays
+      // the game's pause key, and holding it leaves fullscreen.
+      document.addEventListener("fullscreenchange", () => {
+        if (!navigator.keyboard || !navigator.keyboard.lock) return;
+        if (document.fullscreenElement) navigator.keyboard.lock(["Escape"]).catch(() => {});
+        else navigator.keyboard.unlock();
+      });
+
+      const script = document.createElement("script");
+      script.src = "Build/Web.loader.js";
+      script.onerror = () => showError("The game couldn't be downloaded. Check your connection and reload the page.");
+      script.onload = () => createUnityInstance(canvas, config, (progress) => { fill.style.width = 100 * progress + "%"; })
+        .then((game) => { window.game = game; loading.hidden = true; canvas.focus(); })
+        .catch((error) => showError("The game couldn't start: " + error));
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
