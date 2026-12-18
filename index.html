@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omar Elmokadem</title>
-<meta name="description" content="Computer science student at Qatar University and former Internal Audit and Cybersecurity intern at QatarEnergy LNG.">
+<meta name="description" content="Computer science student at Qatar University and Associate Software &amp; AI Engineer at Applab.">
 <meta property="og:title" content="Omar Elmokadem">
-<meta property="og:description" content="Computer science student at Qatar University and former Internal Audit and Cybersecurity intern at QatarEnergy LNG.">
+<meta property="og:description" content="Computer science student at Qatar University and Associate Software &amp; AI Engineer at Applab.">
 <meta property="og:url" content="https://oelmokadem.me/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0E1012">
@@ -169,11 +169,11 @@
 <div class="shell">
   <aside class="rail">
     <h1>Omar Elmokadem</h1>
-    <p>Computer science student in Qatar University's Honors Program, focused on cybersecurity and IT audit.</p>
+    <p>Computer science student in Qatar University's Honors Program, focused on software, AI and cybersecurity.</p>
     <div class="role">
       <span class="role-k">Latest role</span>
-      <strong>Summer Intern, Internal Audit and Cybersecurity</strong>
-      <span>QatarEnergy LNG, June to July 2026</span>
+      <strong>Associate Software &amp; AI Engineer</strong>
+      <span>Applab, December 2026 to present</span>
     </div>
     <div class="cmds" id="cmds"></div>
     <div class="hint">or type: ls, cd projects, help</div>
@@ -198,7 +198,7 @@
 </div>
 
 <noscript>
-  <p style="max-width:1280px;margin:1rem auto">Summer Intern, Internal Audit and Cybersecurity, QatarEnergy LNG (2026). Projects: ACM Banner Redesign (Chrome extension), Mizan: Islamic Habit Tracker (App Store), Homelab, Automated notification system. Contact: omarsamirelmokadem@gmail.com</p>
+  <p style="max-width:1280px;margin:1rem auto">Associate Software &amp; AI Engineer, Applab (2026). Summer Intern, Internal Audit and Cybersecurity, QatarEnergy LNG (2026). Projects: ACM Banner Redesign (Chrome extension), Mizan: Islamic Habit Tracker (App Store), Homelab, Automated notification system. Contact: omarsamirelmokadem@gmail.com</p>
 </noscript>
 
 <script>
@@ -257,6 +257,7 @@
   var ORDER = ["acm-banner", "mizan", "homelab", "notifier"];
 
   var EXP = {
+    "applab.md": entry({ name: "Applab", when: "Dec 2026 to present", sub: "Associate Software & AI Engineer", desc: [] }),
     "qatarenergy-lng.md": entry({ name: "QatarEnergy LNG", when: "Jun to Jul 2026", sub: "Summer Intern, Internal Audit and Cybersecurity",
       desc: [sp("ok", "Internal Audit") + " " + sp("dim", "3 weeks"),
              "Worked on internal IT audit engagements covering Information Risk Management and the Security and Network Operations Centres.",
@@ -299,7 +300,7 @@
   /* ---------- filesystem ---------- */
   var FS = {
     "~": ["experience/", "projects/", "awards.txt", "contact.txt", "cv.pdf"],
-    "~/experience": ["qatarenergy-lng.md", "acm-qu.md"],
+    "~/experience": ["applab.md", "qatarenergy-lng.md", "acm-qu.md"],
     "~/projects": ORDER.map(function (k) { return k + "/"; })
   };
   function resolve(arg) {
@@ -375,12 +376,12 @@
   /* ---------- commands ---------- */
   var C = {
     help: function () {
-      return '<div class="kv">' + [["experience", "the internship and ACM"], ["projects", "what I've built"], ["open <name>", "preview a project (acm-banner, mizan, homelab, notifier)"],
+      return '<div class="kv">' + [["experience", "internships and ACM"], ["projects", "what I've built"], ["open <name>", "preview a project (acm-banner, mizan, homelab, notifier)"],
         ["whoami", "system info"], ["awards", "placements"], ["contact", "email, GitHub, LinkedIn, CV"], ["ls, cd, cat, pwd", "walk the filesystem"], ["clear", "clear the screen"]]
         .map(function (r) { return sp("c", esc(r[0])) + sp("dim", esc(r[1])); }).join("") + "</div>";
     },
     whoami: neofetch, neofetch: neofetch,
-    experience: function () { return EXP["qatarenergy-lng.md"] + EXP["acm-qu.md"]; },
+    experience: function () { return EXP["applab.md"] + EXP["qatarenergy-lng.md"] + EXP["acm-qu.md"]; },
     projects: function () { return ORDER.map(function (k) { return P[k]; }).join(""); },
     awards: function () { return AWARDS; },
     contact: function () { return CONTACT; },
